@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { authRouter } from "./auth.routes";
+
+export const apiRouter = Router();
+
+apiRouter.get("/health", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Liftix API is healthy"
+  });
+});
+
+apiRouter.use("/auth", authRouter);

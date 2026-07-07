@@ -6,10 +6,27 @@ import { Button } from "../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { Input } from "../components/ui/Input";
 import { Label } from "../components/ui/Label";
+import { Select } from "../components/ui/Select";
+
+const HOSTEL_OPTIONS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "PG", "Q"];
+const YEAR_OPTIONS = [
+  { label: "1st Year", value: 1 },
+  { label: "2nd Year", value: 2 },
+  { label: "3rd Year", value: 3 },
+  { label: "4th Year", value: 4 }
+];
+const GENDER_OPTIONS = ["Male", "Female"] as const;
+
+type FormErrors = {
+  hostel?: string;
+  year?: string;
+  gender?: string;
+};
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
   const register = useRegister();
+  const [errors, setErrors] = useState<FormErrors>({});
   const [form, setForm] = useState({
     fullName: "",
     email: "",
@@ -23,9 +40,32 @@ export const RegisterPage = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const nextErrors: FormErrors = {};
+    const selectedYear = Number(form.year);
+
+    if (!HOSTEL_OPTIONS.includes(form.hostel)) {
+      nextErrors.hostel = "Please select a valid hostel.";
+    }
+
+    if (!YEAR_OPTIONS.some((option) => option.value === selectedYear)) {
+      nextErrors.year = "Please select a valid academic year.";
+    }
+
+    if (!GENDER_OPTIONS.includes(form.gender as (typeof GENDER_OPTIONS)[number])) {
+      nextErrors.gender = "Please select Male or Female.";
+    }
+
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
     await register.mutateAsync({
       ...form,
-      year: form.year ? Number(form.year) : undefined
+      year: selectedYear,
+      gender: form.gender as "Male" | "Female"
     });
     navigate("/dashboard");
   };
@@ -78,11 +118,20 @@ export const RegisterPage = () => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="hostel">Hostel</Label>
-              <Input
+              <Select
                 id="hostel"
                 value={form.hostel}
                 onChange={(event) => setForm((value) => ({ ...value, hostel: event.target.value }))}
-              />
+                required
+              >
+                <option value="">Select hostel</option>
+                {HOSTEL_OPTIONS.map((hostel) => (
+                  <option key={hostel} value={hostel}>
+                    {hostel}
+                  </option>
+                ))}
+              </Select>
+              {errors.hostel ? <p className="text-sm font-medium text-destructive">{errors.hostel}</p> : null}
             </div>
             <div className="space-y-2">
               <Label htmlFor="branch">Branch</Label>
@@ -94,22 +143,37 @@ export const RegisterPage = () => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="year">Year</Label>
-              <Input
+              <Select
                 id="year"
-                type="number"
-                min="1"
-                max="8"
                 value={form.year}
                 onChange={(event) => setForm((value) => ({ ...value, year: event.target.value }))}
-              />
+                required
+              >
+                <option value="">Select year</option>
+                {YEAR_OPTIONS.map((year) => (
+                  <option key={year.value} value={year.value}>
+                    {year.label}
+                  </option>
+                ))}
+              </Select>
+              {errors.year ? <p className="text-sm font-medium text-destructive">{errors.year}</p> : null}
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="gender">Gender</Label>
-              <Input
+              <Select
                 id="gender"
                 value={form.gender}
                 onChange={(event) => setForm((value) => ({ ...value, gender: event.target.value }))}
-              />
+                required
+              >
+                <option value="">Select gender</option>
+                {GENDER_OPTIONS.map((gender) => (
+                  <option key={gender} value={gender}>
+                    {gender}
+                  </option>
+                ))}
+              </Select>
+              {errors.gender ? <p className="text-sm font-medium text-destructive">{errors.gender}</p> : null}
             </div>
             {register.error ? (
               <p className="text-sm font-medium text-destructive sm:col-span-2">{register.error.message}</p>

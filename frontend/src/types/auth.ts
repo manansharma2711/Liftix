@@ -28,8 +28,8 @@ export type RegisterPayload = {
   email: string;
   password: string;
   studentId?: string;
-  hostel?: string;
+  hostel: string;
   branch?: string;
-  year?: number;
-  gender?: string;
+  year: number;
+  gender: "Male" | "Female";
 };

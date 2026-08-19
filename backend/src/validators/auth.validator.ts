@@ -1,7 +1,5 @@
 import { z } from "zod";
-
-const hostelOptions = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "PG", "Q"] as const;
-const genderOptions = ["Male", "Female"] as const;
+import { GENDER_OPTIONS, HOSTEL_OPTIONS, YEAR_OPTIONS } from "../utils/profileOptions";
 
 export const registerSchema = z.object({
   body: z.object({
@@ -15,15 +13,15 @@ export const registerSchema = z.object({
       .regex(/[0-9]/, "Password must contain a number"),
     profilePicture: z.string().url().optional().or(z.literal("")),
     studentId: z.string().trim().min(2).optional().or(z.literal("")),
-    hostel: z.enum(hostelOptions, {
+    hostel: z.enum(HOSTEL_OPTIONS, {
       required_error: "Please select a hostel",
       invalid_type_error: "Please select a valid hostel"
     }),
     branch: z.string().trim().optional().or(z.literal("")),
-    year: z.coerce.number().int().refine((year) => [1, 2, 3, 4].includes(year), {
+    year: z.coerce.number().int().refine((year) => YEAR_OPTIONS.includes(year as (typeof YEAR_OPTIONS)[number]), {
       message: "Please select a valid academic year"
     }),
-    gender: z.enum(genderOptions, {
+    gender: z.enum(GENDER_OPTIONS, {
       required_error: "Please select a gender",
       invalid_type_error: "Please select Male or Female"
     }),

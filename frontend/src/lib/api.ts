@@ -19,11 +19,12 @@ export class ApiError extends Error {
 
 export const apiRequest = async <T>(path: string, options: RequestInit = {}) => {
   const token = useAuthStore.getState().token;
+  const isFormData = options.body instanceof FormData;
 
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers
     }

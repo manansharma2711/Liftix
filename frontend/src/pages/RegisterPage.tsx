@@ -7,15 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import { Input } from "../components/ui/Input";
 import { Label } from "../components/ui/Label";
 import { Select } from "../components/ui/Select";
-
-const HOSTEL_OPTIONS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "PG", "Q"];
-const YEAR_OPTIONS = [
-  { label: "1st Year", value: 1 },
-  { label: "2nd Year", value: 2 },
-  { label: "3rd Year", value: 3 },
-  { label: "4th Year", value: 4 }
-];
-const GENDER_OPTIONS = ["Male", "Female"] as const;
+import { GENDER_OPTIONS, HOSTEL_OPTIONS, YEAR_OPTIONS } from "../constants/profileOptions";
 
 type FormErrors = {
   hostel?: string;
@@ -44,7 +36,7 @@ export const RegisterPage = () => {
     const nextErrors: FormErrors = {};
     const selectedYear = Number(form.year);
 
-    if (!HOSTEL_OPTIONS.includes(form.hostel)) {
+    if (!HOSTEL_OPTIONS.includes(form.hostel as (typeof HOSTEL_OPTIONS)[number])) {
       nextErrors.hostel = "Please select a valid hostel.";
     }
 

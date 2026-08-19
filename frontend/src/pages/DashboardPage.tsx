@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, UserCircle } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useLogout } from "../hooks/useAuth";
 import { useAuthStore } from "../stores/authStore";
 import { Button } from "../components/ui/Button";
@@ -34,9 +34,14 @@ export const DashboardPage = () => {
               <span>{user?.email ?? "Email loading..."}</span>
             </div>
           </div>
-          <Button variant="outline" onClick={handleLogout} disabled={logout.isPending}>
-            {logout.isPending ? "Logging out..." : "Logout"}
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild>
+              <Link to="/profile">View profile</Link>
+            </Button>
+            <Button variant="outline" onClick={handleLogout} disabled={logout.isPending}>
+              {logout.isPending ? "Logging out..." : "Logout"}
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </motion.div>

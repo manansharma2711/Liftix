@@ -39,6 +39,16 @@ export const Navbar = () => {
               >
                 Dashboard
               </NavLink>
+              <NavLink
+                to="/profile"
+                className={({ isActive }) =>
+                  `hidden rounded-md px-3 py-2 text-sm font-medium sm:inline-flex ${
+                    isActive ? "bg-muted" : "text-muted-foreground hover:text-foreground"
+                  }`
+                }
+              >
+                Profile
+              </NavLink>
               <Button variant="outline" size="sm" onClick={handleLogout} disabled={logout.isPending}>
                 <LogOut size={16} />
                 Logout

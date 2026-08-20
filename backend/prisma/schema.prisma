@@ -22,6 +22,7 @@ model User {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   weightHistory  WeightHistory[]
+  prSubmissions  PRSubmission[]
 
   @@map("users")
 }
@@ -37,4 +38,44 @@ model WeightHistory {
 
   @@index([userId, createdAt])
   @@map("weight_history")
+}
+
+model Exercise {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  description   String
+  rules         String[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  prSubmissions PRSubmission[]
+
+  @@map("exercises")
+}
+
+model PRSubmission {
+  id                         String    @id @default(cuid())
+  userId                     String
+  exerciseId                 String
+  weight                     Decimal   @db.Decimal(6, 2)
+  reps                       Int
+  videoUrl                   String
+  videoPublicId              String
+  status                     PRStatus  @default(PENDING)
+  bodyWeightAtSubmission     Decimal   @db.Decimal(5, 2)
+  weightCategoryAtSubmission String
+  submittedAt                DateTime  @default(now())
+  updatedAt                  DateTime  @updatedAt
+  user                       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise                   Exercise  @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+
+  @@index([userId, submittedAt])
+  @@index([exerciseId, status])
+  @@map("pr_submissions")
+}
+
+enum PRStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { authRouter } from "./auth.routes";
+import { exerciseRouter } from "./exercise.routes";
+import { prRouter } from "./pr.routes";
 import { profileRouter } from "./profile.routes";
 
 export const apiRouter = Router();
@@ -13,3 +15,5 @@ apiRouter.get("/health", (_req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/profile", profileRouter);
+apiRouter.use("/exercises", exerciseRouter);
+apiRouter.use("/prs", prRouter);

@@ -2,81 +2,97 @@
 
 ## 1. Project Overview
 
-Liftix is a competitive strength platform for colleges. Users create accounts, maintain their profile, track body weight history, and will eventually upload video-based personal records for verification and leaderboard placement.
+Liftix is a competitive strength platform for college students. Users maintain a profile, track bodyweight history, and submit video-based personal records for compound exercises.
 
-The project is built as a production-style SaaS foundation. The backend exposes REST APIs that can be consumed by both the current React web app and a future React Native mobile app.
+The app is currently web-based, but the backend is built as a REST API so a future React Native mobile app can use the same authentication, profile, exercise, and PR submission endpoints.
 
 Current scope:
 - Phase 1: Authentication and project foundation.
-- Phase 2: User Profile Management.
+- Phase 2: User profile, profile picture upload, bodyweight history, and bodyweight lock.
+- Phase 3: Exercise catalog, PR submission, video upload, video processing, and PR history.
 
-Not included yet:
-- PR uploads
+Not implemented yet:
+- Community voting
+- Moderator verification
+- Admin verification
 - Leaderboards
 - Badges
 - Notifications
-- Admin dashboard
-- Moderator dashboard
-- Social features
+- Analytics
 
-## 2. Features Completed So Far
+## 2. Current Features
 
-Authentication:
 - Register with any valid email address.
-- Login with email and password.
-- Logout.
+- Login and logout.
 - JWT-protected routes.
 - Password hashing with bcrypt.
-- Zod request validation.
+- Profile display and editing.
+- Hostel, year, and gender dropdown validation.
+- Profile picture upload through Cloudinary.
+- Bodyweight history.
+- 30-day bodyweight update lock.
+- Automatic bodyweight category calculation.
+- Exercise listing from PostgreSQL.
+- Exercise detail/rules data.
+- PR video submission.
+- FFmpeg video compression to 720p or lower.
+- Cloudinary video storage.
+- PR history and PR detail pages.
+- New PR submissions default to `PENDING`.
 
-Profile management:
-- View profile details.
-- Edit full name, hostel, branch, year, gender, bio, and profile picture URL.
-- Email is read-only.
-- Upload profile picture through Cloudinary.
-- Validate image type and size.
-- Compress profile pictures before Cloudinary upload.
-- Track current body weight.
-- Prevent body weight updates more than once every 30 days.
-- Store every body weight update in `WeightHistory`.
-- Automatically assign weight categories.
+## 3. Complete Tech Stack
 
-## 3. Tech Stack
+Frontend:
+- **React**: Builds the UI from reusable components.
+- **TypeScript**: Keeps props, API responses, and form data typed.
+- **Vite**: Fast development server and production bundler.
+- **Tailwind CSS**: Utility-first styling.
+- **shadcn-style local components**: Simple accessible UI primitives without a heavy UI framework.
+- **Framer Motion**: Subtle page transitions.
+- **TanStack Query**: API fetching, mutations, cache invalidation, and loading states.
+- **Zustand**: Persisted auth state.
+- **React Router**: Frontend routes and protected pages.
 
-### Frontend
+Backend:
+- **Node.js**: Runtime for the API.
+- **Express.js**: REST routing and middleware.
+- **TypeScript**: Strong typing for backend code.
+- **PostgreSQL**: Relational database.
+- **Prisma**: ORM, migrations, generated database client, and seed support.
+- **JWT**: Stateless authentication.
+- **bcrypt**: Password hashing.
+- **Zod**: Runtime validation.
+- **Cloudinary**: Stores profile images and PR videos.
+- **multer**: Handles multipart file uploads.
+- **sharp**: Compresses profile images.
+- **FFmpeg**: Compresses PR videos before Cloudinary upload.
+- **Helmet, CORS, Morgan**: Security headers, frontend access control, and logging.
 
-- **React**: Component-based UI library.
-- **TypeScript**: Adds static typing for safer frontend data flow.
-- **Vite**: Fast local dev server and optimized production bundler.
-- **Tailwind CSS**: Utility-first styling system.
-- **shadcn-style local components**: Lightweight reusable UI primitives without adding unnecessary component dependencies.
-- **Framer Motion**: Used for subtle page transitions where it improves UX.
-- **TanStack Query**: Handles API requests, loading states, cache invalidation, and mutations.
-- **Zustand**: Stores persisted authentication state.
-- **React Router**: Handles web routes and protected pages.
+## 4. Architecture Overview
 
-### Backend
+Backend follows the existing layered pattern:
+- Routes define URL paths.
+- Controllers handle HTTP request/response shape.
+- Services contain business logic.
+- Validators contain Zod schemas.
+- Middleware handles auth, validation, logging, errors, and uploads.
+- Prisma owns database access.
 
-- **Node.js**: JavaScript runtime for the API.
-- **Express.js**: REST API routing and middleware.
-- **TypeScript**: Type safety for controllers, services, validators, and utilities.
-- **PostgreSQL**: Relational database for users and future competition data.
-- **Prisma**: Type-safe ORM and migration tool.
-- **JWT**: Stateless authentication for web and future mobile clients.
-- **bcrypt**: Secure password hashing.
-- **Zod**: Runtime validation for API payloads and environment variables.
-- **Cloudinary**: Stores profile pictures externally.
-- **multer**: Parses multipart file uploads.
-- **sharp**: Compresses and converts profile images before Cloudinary upload.
-- **Helmet, CORS, Morgan**: Security headers, frontend/backend access control, and request logging.
+Frontend follows the existing React pattern:
+- Pages render route-level screens.
+- Hooks wrap TanStack Query API calls.
+- The API client attaches JWT tokens and supports JSON/FormData.
+- Zustand stores authenticated user state.
+- UI primitives keep the design consistent.
 
-## 4. Folder Structure
+## 5. Complete Folder Structure
 
 ```text
 Liftix/
   backend/
     prisma/
       migrations/
+      seed.ts
       schema.prisma
     src/
       config/
@@ -116,94 +132,47 @@ Liftix/
   README.md
 ```
 
-Important folders:
+## 6. Prerequisites
 
-- **backend/prisma**: Prisma schema and migrations.
-- **backend/src/config**: Environment, Prisma, and Cloudinary configuration.
-- **backend/src/controllers**: HTTP request and response handlers.
-- **backend/src/services**: Business logic, such as auth, profile updates, uploads, and body weight rules.
-- **backend/src/routes**: API route declarations.
-- **backend/src/middlewares**: Authentication, validation, logging, file upload, not-found, and error handling.
-- **backend/src/validators**: Zod schemas for request validation.
-- **backend/src/utils**: Shared helpers such as JWT, password hashing, date helpers, Cloudinary upload, and weight category calculation.
-- **frontend/src/pages**: Route screens such as landing, login, register, dashboard, profile, and 404.
-- **frontend/src/hooks**: TanStack Query hooks for auth and profile API calls.
-- **frontend/src/lib**: Shared frontend utilities, including the API client.
-- **frontend/src/stores**: Zustand auth store.
-- **frontend/src/constants**: Shared dropdown options used by registration and profile pages.
-- **frontend/src/types**: TypeScript models for API data.
+Install before setup:
+- Node.js 18 or newer.
+- npm.
+- Git.
+- PostgreSQL.
+- pgAdmin, recommended.
+- Prisma, installed through backend dependencies.
+- Cloudinary account.
+- FFmpeg.
 
-## 5. Prerequisites
+Verify tools:
 
-Install these before running the project:
+```bash
+node -v
+npm -v
+git --version
+ffmpeg -version
+```
 
-- **Node.js** 18 or newer.
-- **npm**, included with Node.js.
-- **Git**.
-- **PostgreSQL**.
-- **pgAdmin**, recommended for database inspection.
-- **Prisma**, installed through backend npm dependencies.
-- **Cloudinary account**, required for profile picture uploads.
+## 7. PostgreSQL Setup
 
-## 6. Complete PostgreSQL Installation Guide
+1. Install PostgreSQL.
+2. Keep default port `5432` unless needed otherwise.
+3. Remember the `postgres` user password.
+4. Install pgAdmin.
+5. Open pgAdmin and connect to your local server.
+6. Create a database named `liftix`.
 
-1. Download PostgreSQL from the official PostgreSQL website.
-2. Run the installer.
-3. Set a password for the default `postgres` user.
-4. Keep the default port as `5432` unless you have a reason to change it.
-5. Install pgAdmin when prompted.
-6. Finish installation.
-7. Open pgAdmin and connect to your local PostgreSQL server.
-
-On Windows, you can verify PostgreSQL is running from the Services app by looking for a PostgreSQL service and checking that its status is running.
-
-## 7. Creating the Liftix Database
-
-Using pgAdmin:
-
-1. Open pgAdmin.
-2. Connect to your local PostgreSQL server.
-3. Right-click **Databases**.
-4. Select **Create > Database**.
-5. Name it `liftix`.
-6. Save.
-
-Using SQL:
+SQL option:
 
 ```sql
 CREATE DATABASE liftix;
 ```
 
-## 8. Configuring `DATABASE_URL`
+On Windows, confirm PostgreSQL is running in the Services app.
 
-Create `backend/.env`:
+## 8. Environment Variables
 
-```bash
-cd backend
-copy .env.example .env
-```
-
-On macOS/Linux:
-
-```bash
-cp .env.example .env
-```
-
-Example:
-
-```env
-DATABASE_URL="postgresql://postgres:your_password@localhost:5432/liftix?schema=public"
-```
-
-Format:
-
-```text
-postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public
-```
-
-## 9. Environment Variables
-
-Backend `.env`:
+Backend file: `backend/.env`
 
 ```env
 PORT=5000
@@ -216,204 +185,195 @@ CLOUDINARY_CLOUD_NAME="your-cloudinary-cloud-name"
 CLOUDINARY_API_KEY="your-cloudinary-api-key"
 CLOUDINARY_API_SECRET="your-cloudinary-api-secret"
 CLOUDINARY_PROFILE_FOLDER="liftix/profile-pictures"
+CLOUDINARY_PR_VIDEO_FOLDER="liftix/pr-videos"
+VIDEO_TEMP_DIR="uploads/tmp"
 ```
 
 Backend variables:
+- `PORT`: Express API port.
+- `NODE_ENV`: `development`, `test`, or `production`.
+- `DATABASE_URL`: PostgreSQL connection string for Prisma.
+- `JWT_SECRET`: Secret for signing/verifying JWTs.
+- `JWT_EXPIRES_IN`: Token lifetime.
+- `FRONTEND_URL`: Allowed CORS origin.
+- `CLOUDINARY_CLOUD_NAME`: Cloudinary account cloud name.
+- `CLOUDINARY_API_KEY`: Cloudinary API key.
+- `CLOUDINARY_API_SECRET`: Cloudinary API secret. Keep private.
+- `CLOUDINARY_PROFILE_FOLDER`: Cloudinary folder for profile images.
+- `CLOUDINARY_PR_VIDEO_FOLDER`: Cloudinary folder for PR videos.
+- `VIDEO_TEMP_DIR`: Local temporary folder for video processing.
 
-- **PORT**: Backend server port. Default is `5000`.
-- **NODE_ENV**: Runtime mode. Use `development` locally.
-- **DATABASE_URL**: PostgreSQL connection string used by Prisma.
-- **JWT_SECRET**: Secret used to sign and verify JWTs. Keep it private.
-- **JWT_EXPIRES_IN**: JWT lifetime. Default is `7d`.
-- **FRONTEND_URL**: Allowed frontend origin for CORS.
-- **CLOUDINARY_CLOUD_NAME**: Cloudinary cloud name.
-- **CLOUDINARY_API_KEY**: Cloudinary API key.
-- **CLOUDINARY_API_SECRET**: Cloudinary API secret. Never expose this in frontend code.
-- **CLOUDINARY_PROFILE_FOLDER**: Cloudinary folder for profile images.
-
-Cloudinary variables are required for image upload. The backend can still start without them so authentication and non-upload features continue working, but profile picture upload will fail until they are configured.
-
-Frontend `.env`:
+Frontend file: `frontend/.env`
 
 ```env
 VITE_API_URL="http://localhost:5000/api"
 ```
 
-Frontend variable:
+## 9. Prisma Setup
 
-- **VITE_API_URL**: Base API URL used by the frontend API client.
-
-## 10. Prisma Commands
-
-Run these from the `backend` folder.
-
-### `npx prisma migrate dev`
-
-```bash
-npx prisma migrate dev
-```
-
-What it does:
-- Reads `prisma/schema.prisma`.
-- Creates migration SQL when the schema changes.
-- Applies pending migrations to PostgreSQL.
-- Regenerates Prisma Client.
-
-Use this when setting up the database or after schema changes.
-
-### `npx prisma generate`
+Run Prisma commands inside `backend`.
 
 ```bash
 npx prisma generate
 ```
 
-What it does:
-- Generates Prisma Client from the schema.
-- Gives TypeScript access to typed database models and queries.
+Generates Prisma Client from `schema.prisma`.
 
-Run this if Prisma types are missing or after pulling schema changes.
+```bash
+npx prisma migrate dev
+```
 
-### `npx prisma studio`
+Applies migrations to PostgreSQL and regenerates Prisma Client.
+
+```bash
+npx prisma migrate status
+```
+
+Shows whether your database is in sync with migration files.
 
 ```bash
 npx prisma studio
 ```
 
-What it does:
-- Opens a browser UI for viewing and editing database rows.
-- Runs at `http://localhost:5555`.
-
-Use this to inspect `User` and `WeightHistory` records during development.
-
-Equivalent npm scripts:
+Opens Prisma Studio at `http://localhost:5555`.
 
 ```bash
-npm run prisma:migrate
-npm run prisma:generate
-npm run prisma:studio
+npm run prisma:seed
 ```
 
-## 11. Running Backend
+Upserts the initial exercise catalog.
+
+## 10. Backend Setup
 
 ```bash
 cd backend
 npm install
+copy .env.example .env
 npm run prisma:generate
 npm run prisma:migrate
+npm run prisma:seed
 npm run dev
 ```
 
-Expected backend URL:
+Backend URL:
 
 ```text
 http://localhost:5000
 ```
 
-Health check:
+Health endpoint:
 
 ```text
 http://localhost:5000/api/health
 ```
 
-## 12. Running Frontend
+## 11. Frontend Setup
 
 ```bash
 cd frontend
 npm install
+copy .env.example .env
 npm run dev
 ```
 
-Expected frontend URL:
+Frontend URL:
 
 ```text
 http://localhost:5173
 ```
 
-## 13. Running Prisma Studio
+## 12. Cloudinary Setup
+
+1. Create a Cloudinary account.
+2. Open the Cloudinary dashboard.
+3. Copy cloud name, API key, and API secret.
+4. Add them to `backend/.env`.
+5. Restart the backend.
+
+Profile images are uploaded as images and stored in `CLOUDINARY_PROFILE_FOLDER`.
+
+PR videos are uploaded as videos and stored in `CLOUDINARY_PR_VIDEO_FOLDER`.
+
+PostgreSQL stores the Cloudinary secure URL and public ID. PostgreSQL never stores image or video binary data.
+
+## 13. FFmpeg Setup
+
+FFmpeg is required for PR video compression.
+
+Why it is needed:
+- PR videos can be large.
+- Liftix compresses videos before Cloudinary upload.
+- The target output is MP4 video capped at 720p or lower.
+
+Verify installation:
 
 ```bash
-cd backend
-npm run prisma:studio
+ffmpeg -version
 ```
 
-Expected URL:
+If that command fails, install FFmpeg and add it to your system PATH.
 
-```text
-http://localhost:5555
-```
+How Liftix uses it:
+- multer temporarily stores the uploaded video.
+- FFmpeg creates a compressed MP4 copy.
+- The compressed copy is uploaded to Cloudinary.
+- Temporary files are deleted after upload or failure.
 
 ## 14. Database Schema
 
 ### User
 
-Stores account and profile data.
+Stores auth and profile data. A user has many weight history rows and many PR submissions.
 
-Fields:
-- **id**: Unique user id.
-- **fullName**: User display name.
-- **email**: Unique login email. Any valid email is accepted.
-- **password**: bcrypt-hashed password.
-- **profilePicture**: Cloudinary image URL or manually provided URL.
-- **studentId**: Optional college student id.
-- **hostel**: Hostel value from allowed dropdown options.
-- **branch**: Academic branch.
-- **year**: Academic year stored as `1`, `2`, `3`, or `4`.
-- **gender**: `Male` or `Female`.
-- **bio**: Short profile bio.
-- **createdAt**: Joined date.
-- **updatedAt**: Last profile update timestamp.
-
-Passwords are hashed because storing plaintext passwords is unsafe. bcrypt stores a one-way hash, and login compares the submitted password against that hash.
+Important fields:
+- `email`: unique login email.
+- `password`: bcrypt hash.
+- `profilePicture`: Cloudinary URL.
+- `hostel`, `branch`, `year`, `gender`, `bio`: profile data.
 
 ### WeightHistory
 
-Stores every body weight update. Previous weights are never overwritten.
+Stores every bodyweight update. The latest row is the current bodyweight.
 
-Fields:
-- **id**: Unique weight history id.
-- **userId**: Links the row to a user.
-- **weight**: Body weight in kilograms.
-- **weightCategory**: Automatically assigned category.
-- **verificationVideoUrl**: Nullable for now. Future phases may require a verification video.
-- **createdAt**: When this body weight was recorded.
+Important fields:
+- `weight`: decimal bodyweight in kg.
+- `weightCategory`: category at the time of update.
+- `createdAt`: update time.
 
-The latest `WeightHistory` row is treated as the user's current body weight.
+### Exercise
 
-## 15. Authentication Flow
+Stores the exercise catalog.
 
-Register:
+Important fields:
+- `name`: display name.
+- `slug`: unique stable URL-friendly identifier.
+- `description`: short explanation.
+- `rules`: informational rule list.
 
-1. User submits registration form.
-2. Frontend validates dropdown values.
-3. Backend validates request with Zod.
-4. Backend checks duplicate email.
-5. Backend hashes the password with bcrypt.
-6. Prisma creates the user.
-7. Backend returns sanitized user data and a JWT.
-8. Frontend stores the JWT and user in Zustand.
+Initial exercises:
+- Bench Press
+- Squat
+- Deadlift
+- Overhead Press
+- Weighted Pull-Up
 
-Login:
+### PRSubmission
 
-1. User submits email and password.
-2. Backend finds the user by email.
-3. bcrypt compares the submitted password with the stored hash.
-4. Backend returns sanitized user data and a JWT.
-5. Frontend stores auth state.
+Stores every submitted PR. Old submissions are never deleted or overwritten.
 
-Protected requests:
+Important fields:
+- `userId`: owner.
+- `exerciseId`: selected exercise.
+- `weight`: lifted weight in kg, supports decimals.
+- `reps`: positive integer.
+- `videoUrl`: Cloudinary video URL.
+- `videoPublicId`: Cloudinary public ID for future deletion.
+- `status`: starts as `PENDING`.
+- `bodyWeightAtSubmission`: copied from latest WeightHistory.
+- `weightCategoryAtSubmission`: copied from latest WeightHistory.
+- `submittedAt`: submission time.
 
-1. Frontend sends `Authorization: Bearer <token>`.
-2. Backend auth middleware verifies the JWT.
-3. Protected route continues if valid.
-4. Backend returns `401` if missing, invalid, or expired.
-
-Logout:
-
-1. Frontend calls logout endpoint.
-2. Backend verifies the token and returns success.
-3. Frontend clears local auth state.
-
-## 16. API Documentation
+## 15. API Documentation
 
 Base URL:
 
@@ -425,85 +385,56 @@ http://localhost:5000/api
 
 `GET /health`
 
-Checks if the API is running.
+Auth: no. Returns API health.
 
 ### Auth
 
 `POST /auth/register`
 
-Creates a user and returns a JWT.
+Auth: no. Creates a user and returns JWT.
 
-```json
-{
-  "fullName": "Alex Kumar",
-  "email": "alex@example.com",
-  "password": "Password123",
-  "studentId": "STU001",
-  "hostel": "A",
-  "branch": "CSE",
-  "year": 1,
-  "gender": "Male"
-}
-```
+Possible errors:
+- duplicate email
+- invalid email
+- weak password
+- invalid hostel/year/gender
 
 `POST /auth/login`
 
-Logs in and returns a JWT.
-
-```json
-{
-  "email": "alex@example.com",
-  "password": "Password123"
-}
-```
+Auth: no. Logs in a user.
 
 `POST /auth/logout`
 
-Protected. Confirms logout.
+Auth: yes. Confirms logout. Frontend clears local auth state.
 
 `GET /auth/me`
 
-Protected. Returns the current authenticated user.
+Auth: yes. Returns current user.
 
 ### Profile
 
 `GET /profile`
 
-Protected. Returns profile data, current body weight, weight history, and lock status.
+Auth: yes. Returns profile, current bodyweight, weight history, and bodyweight lock state.
 
 `PATCH /profile`
 
-Protected. Updates editable profile fields. Email cannot be edited.
-
-```json
-{
-  "fullName": "Alex Kumar",
-  "hostel": "B",
-  "branch": "CSE",
-  "year": 2,
-  "gender": "Male",
-  "bio": "Powerlifting enthusiast"
-}
-```
+Auth: yes. Updates editable profile fields. Email cannot be edited.
 
 `POST /profile/picture`
 
-Protected. Uploads a profile image.
+Auth: yes. Multipart field: `profilePicture`.
 
-Use multipart form data:
-
-```text
-profilePicture: <image file>
-```
-
-Accepted formats:
-- JPG
-- PNG
-- WebP
+Possible errors:
+- invalid image type
+- oversized image
+- Cloudinary not configured
 
 `POST /profile/body-weight`
 
-Protected. Adds a new weight history row if the 30-day lock allows it.
+Auth: yes.
+
+Body:
 
 ```json
 {
@@ -511,192 +442,193 @@ Protected. Adds a new weight history row if the 30-day lock allows it.
 }
 ```
 
-## 17. Manual Testing Guide
+Possible errors:
+- invalid weight
+- update attempted before 30 days
 
-### Setup
+### Exercises
 
-1. Start PostgreSQL.
-2. Create the `liftix` database.
-3. Configure `backend/.env`.
-4. Configure `frontend/.env`.
-5. Run backend migrations.
-6. Start backend.
-7. Start frontend.
-8. Open `http://localhost:5173`.
+`GET /exercises`
 
-### Authentication
+Auth: no. Returns all exercises from the database.
 
-1. Register with any valid email address.
-2. Confirm redirect to dashboard.
-3. Logout.
-4. Login again.
-5. Visit `/dashboard` while logged out and confirm redirect to login.
+`GET /exercises/:id`
 
-### Profile display
+Auth: no. Returns one exercise with rules.
 
-1. Login.
-2. Open `/profile`.
-3. Confirm profile picture area, name, email, hostel, branch, year, gender, bio, body weight, category, and joined date are shown.
-4. Confirm email is read-only.
+### PR Submissions
 
-### Profile editing
+`POST /prs`
 
-1. Change full name.
-2. Change hostel.
-3. Change branch.
-4. Change year.
-5. Change gender.
-6. Change bio.
-7. Save.
-8. Refresh the page.
-9. Confirm changes persist.
+Auth: yes.
 
-### Profile picture upload
+Multipart fields:
+- `exerciseId`
+- `weight`
+- `reps`
+- `video`
 
-1. Configure Cloudinary env vars.
-2. Choose a JPG, PNG, or WebP image.
-3. Confirm upload succeeds.
-4. Confirm the profile picture displays.
-5. Confirm Prisma Studio shows only the Cloudinary URL in `User.profilePicture`.
-6. Try uploading an invalid file type and confirm it is rejected.
-7. Try uploading a file larger than 5 MB and confirm it is rejected.
+Creates a `PENDING` PR submission.
 
-### Body weight
+Possible errors:
+- missing video
+- unsupported video format
+- oversized video
+- invalid exercise
+- invalid weight
+- invalid reps
+- incomplete profile
+- missing bodyweight
+- FFmpeg failure
+- Cloudinary failure
 
-1. Open `/profile`.
-2. Enter body weight, such as `72.5`.
-3. Submit.
-4. Confirm current body weight displays.
-5. Confirm weight category is assigned automatically.
-6. Open Prisma Studio.
-7. Confirm a `WeightHistory` row exists.
-8. Try updating body weight again immediately.
-9. Confirm the 30-day lock message appears.
+`GET /prs/mine`
 
-### Backend validation
+Auth: yes. Returns the authenticated user's PR history.
 
-Use an API client to test:
+`GET /prs/mine/:id`
 
-- Invalid hostel should fail.
-- Invalid year should fail.
-- Invalid gender should fail.
-- Invalid body weight should fail.
-- Missing JWT on profile endpoints should return `401`.
+Auth: yes. Returns one PR submission owned by the authenticated user.
+
+## 16. PR Upload Flow
+
+1. Frontend fetches exercises from `GET /api/exercises`.
+2. User selects an exercise.
+3. Frontend displays exercise rules from the database.
+4. User enters lifted weight and reps.
+5. User selects a video.
+6. Frontend validates basic file type and size.
+7. Frontend previews the video locally.
+8. User submits the form.
+9. Frontend sends multipart `FormData` to `POST /api/prs`.
+10. Backend authenticates the JWT.
+11. multer stores the uploaded video temporarily.
+12. Zod validates `exerciseId`, `weight`, and `reps`.
+13. Service verifies the exercise exists.
+14. Service verifies profile basics are complete.
+15. Service loads latest bodyweight from `WeightHistory`.
+16. FFmpeg compresses the video to MP4 at 720p or lower.
+17. Backend uploads the compressed video to Cloudinary.
+18. Prisma creates a `PRSubmission`.
+19. Temporary local video files are deleted.
+20. Frontend invalidates PR history and shows the new pending PR.
+
+## 17. Manual Testing
+
+Exercise listing:
+- Start backend and frontend.
+- Open Submit PR page.
+- Confirm exercises load from the backend.
+- Confirm exercise rules change when selecting a different exercise.
+
+PR submission:
+- Register or login.
+- Complete profile basics.
+- Add bodyweight in Profile.
+- Open Submit PR.
+- Select exercise.
+- Enter decimal weight like `102.5`.
+- Enter reps like `1`.
+- Select MP4, MOV, or WebM video.
+- Confirm preview displays.
+- Submit.
+- Confirm success message.
+- Open My PRs.
+- Confirm submission appears as `PENDING`.
+- Open PR detail.
+- Confirm video is playable.
+
+Invalid cases:
+- Submit without video.
+- Submit with unsupported file type.
+- Submit with file larger than 100 MB.
+- Submit with `weight <= 0`.
+- Submit with `reps <= 0`.
+- Submit before adding bodyweight.
+- Submit with an invalid exercise ID through an API client.
+- Request `/api/prs/mine` without token and expect `401`.
+- Request another user's PR ID and expect `404`.
+
+Database checks:
+- Open Prisma Studio.
+- Confirm exercises exist.
+- Confirm `pr_submissions` row exists after upload.
+- Confirm `bodyWeightAtSubmission` and `weightCategoryAtSubmission` are copied.
+- Change bodyweight later and confirm the old PR snapshot does not change.
+
+Regression checks:
+- Register still works.
+- Login still works.
+- Logout still works.
+- Dashboard still works.
+- Profile page still works.
+- Profile editing still works.
+- Profile picture upload still works.
+- Hostel/year/gender dropdowns still validate.
+- Any valid email address is still accepted.
+- Bodyweight lock still blocks updates before 30 days.
+- Weight categories still calculate correctly.
 
 ## 18. Troubleshooting
 
-### Database connection failed
+PostgreSQL not running:
+- Start PostgreSQL from Services on Windows.
+- Confirm connection in pgAdmin.
 
-Cause:
-- PostgreSQL is not running.
-- `DATABASE_URL` is incorrect.
-- Database does not exist.
-
-Fix:
-- Start PostgreSQL.
-- Confirm database name is `liftix`.
-- Check username, password, host, and port in `DATABASE_URL`.
-- Test connection in pgAdmin.
-
-### Prisma migration failed
-
-Cause:
-- Database is unreachable.
-- Migration was run from the wrong folder.
-- Existing database state conflicts with migrations.
-
-Fix:
+Prisma connection errors:
+- Check `DATABASE_URL`.
+- Confirm database exists.
 - Run commands from `backend`.
-- Confirm PostgreSQL is running.
-- Confirm `DATABASE_URL`.
-- Run `npx prisma migrate dev`.
 
-### PostgreSQL service not running
+Migration errors:
+- Run `npx prisma migrate status`.
+- Confirm all migration folders exist.
+- Fix database connection first, then rerun `npx prisma migrate dev`.
 
-Fix on Windows:
-- Open Services.
-- Find PostgreSQL.
-- Click Start.
+Cloudinary errors:
+- Check cloud name, API key, and API secret.
+- Restart backend after editing `.env`.
+- Confirm Cloudinary account allows video uploads.
 
-Fix with pgAdmin:
-- Open pgAdmin.
-- Reconnect to your local server.
+FFmpeg errors:
+- Run `ffmpeg -version`.
+- Install FFmpeg if missing.
+- Add FFmpeg to PATH.
+- Restart terminal/backend after PATH changes.
 
-### JWT errors
+Upload errors:
+- Use MP4, MOV, or WebM.
+- Keep PR videos at or under 100 MB.
+- Keep profile images at or under 5 MB.
 
-Cause:
-- Missing `JWT_SECRET`.
-- Secret is shorter than 32 characters.
-- Token expired.
-- Frontend has an old token.
+CORS errors:
+- Confirm frontend runs at `http://localhost:5173`.
+- Confirm backend `FRONTEND_URL` matches.
 
-Fix:
-- Set a strong `JWT_SECRET`.
-- Restart backend.
-- Logout and login again.
+JWT errors:
+- Confirm `JWT_SECRET` is at least 32 characters.
+- Logout and login again if token is stale.
 
-### Cloudinary configuration
+Port conflicts:
+- Backend uses `5000`.
+- Frontend uses `5173`.
+- Prisma Studio uses `5555`.
+- Stop conflicting processes or change ports carefully.
 
-Cause:
-- Missing `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, or `CLOUDINARY_API_SECRET`.
-- Wrong Cloudinary credentials.
-
-Fix:
-- Open Cloudinary dashboard.
-- Copy the cloud name, API key, and API secret.
-- Add them to `backend/.env`.
-- Restart backend.
-- Try uploading again.
-
-### Port already in use
-
-Cause:
-- Another app is using `5000`, `5173`, or `5555`.
-
-Fix:
-- Stop the other process.
-- Or change backend `PORT`.
-- If backend port changes, update `frontend/.env` `VITE_API_URL`.
-
-### Environment variable issues
-
-Cause:
-- `.env` file is missing.
-- Variable names are misspelled.
-- Backend was not restarted after editing `.env`.
-
-Fix:
-- Copy from `.env.example`.
-- Check exact variable names.
-- Restart the backend server.
-
-### Frontend cannot reach backend
-
-Cause:
-- Backend is not running.
-- `VITE_API_URL` is wrong.
-- CORS `FRONTEND_URL` is wrong.
-
-Fix:
-- Start backend.
-- Confirm frontend uses `http://localhost:5000/api`.
-- Confirm backend allows `http://localhost:5173`.
+Environment variable errors:
+- Copy `.env.example`.
+- Check spelling.
+- Restart backend after changes.
 
 ## 19. Future Roadmap
 
-Upcoming phases may include:
-
-- Profile completion polish
-- PR uploads
-- Video verification
-- Community voting
-- Moderator dashboard
-- Admin dashboard
-- Leaderboards
-- Badges
-- Notifications
-- Analytics
-- Hall of Fame
-- React Native mobile app
-
-The current backend structure is intentionally modular so these future features can be added as separate route/controller/service/validator modules without rewriting authentication or profile management.
+- Phase 4: Community, moderator, and admin verification.
+- Phase 5: Leaderboards.
+- Phase 6: Analytics.
+- Phase 7: Badges.
+- Phase 8: Notifications.
+- Phase 9: Social/community features.
+- Phase 10: Admin panel.
+- Phase 11: Mobile API readiness.
+- Phase 12: Deployment.
+- Phase 13: Future AI-assisted lift verification.

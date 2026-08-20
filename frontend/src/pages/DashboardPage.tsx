@@ -36,6 +36,9 @@ export const DashboardPage = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
+              <Link to="/submit-pr">Submit PR</Link>
+            </Button>
+            <Button asChild>
               <Link to="/profile">View profile</Link>
             </Button>
             <Button variant="outline" onClick={handleLogout} disabled={logout.isPending}>

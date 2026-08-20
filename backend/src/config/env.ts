@@ -13,7 +13,9 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().default(""),
   CLOUDINARY_API_KEY: z.string().default(""),
   CLOUDINARY_API_SECRET: z.string().default(""),
-  CLOUDINARY_PROFILE_FOLDER: z.string().default("liftix/profile-pictures")
+  CLOUDINARY_PROFILE_FOLDER: z.string().default("liftix/profile-pictures"),
+  CLOUDINARY_PR_VIDEO_FOLDER: z.string().default("liftix/pr-videos"),
+  VIDEO_TEMP_DIR: z.string().default("uploads/tmp")
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

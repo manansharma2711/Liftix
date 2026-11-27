@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-Liftix is a community-driven fitness platform for college students. It helps users maintain their profiles, track bodyweight history, submit video-based personal records, and monitor their strength progress.
+Liftix is a community-driven strength and performance platform for college students. It helps users maintain their profiles, track bodyweight history, submit video-based personal records, monitor their strength progress, and showcase their achievements.
 
 The app is currently web-based, but the backend is built as a REST API so a future React Native mobile app can use the same authentication, profile, exercise, and PR submission endpoints.
 
